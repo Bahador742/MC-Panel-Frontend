@@ -1,0 +1,92 @@
+@import "tailwindcss";
+input {
+  outline: none;
+}
+body {
+  background: linear-gradient(
+    to bottom right,
+    oklch(20.8% 0.042 265.755),
+    oklch(13% 0.028 261.692)
+  );
+  user-select: none;
+  background-repeat: no-repeat;
+  background-size: cover;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+button {
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.paper {
+  @apply flex-1
+   w-[98%]
+   [@media(min-width:1400px)]:w-[80%]
+   [@media(min-width:1700px)]:w-7xl
+    mx-auto rounded-lg shadow-lg border border-gray-900;
+}
+
+.basicBtn {
+  @apply bg-gray-900/95 hover:bg-gray-800/95 text-gray-300 hover:text-gray-200 transition-all;
+}
+.basicBtn:active {
+  transform: scale(0.95);
+}
+
+.InputContainer {
+  @apply flex items-center gap-0.5 px-3
+    bg-gray-900
+    
+    shadow
+    focus-within:outline ;
+}
+.Input {
+  @apply placeholder-slate-500 text-slate-300  font-semibold
+}
+.InputIcon {
+  @apply text-slate-500 text-lg group-focus-within:text-blue-400 transition-colors;
+}
+
+/* Dashboard */
+
+.DashboardH3 {
+  @apply text-gray-300 mb-4 font-semibold text-lg flex items-center gap-2;
+}
+
+.DashboardPgbar {
+  @apply h-2.5 bg-gray-700 rounded overflow-hidden;
+}
+.DashboardPgbar div {
+  @apply h-full transition-all duration-300 rounded;
+}
+
+.DashboardCtrlBtn {
+  @apply text-gray-200! p-3 rounded flex items-center gap-1;
+}
+
+.DashboardScriptCtrlBtn {
+  @apply py-1 px-4 bg-gray-900/95 hover:bg-gray-800/95 flex items-center gap-1;
+}
+
+/* File manager */
+
+.PaperSidePanelContainer {
+  @apply border rounded-xl rounded-tl-lg text-white border-gray-900/40 transition-all duration-400 flex  flex-col;
+}
+.PaperSidePanelHeader {
+  @apply mb-3  flex items-center justify-between;
+}
+
+.PaperSidePanelHeader h3 {
+  @apply text-gray-300 text-xl mx-2 font-semibold flex items-center gap-2;
+}
+
+/* modals */
+
+.modalOverlay {
+  @apply fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-50;
+}
