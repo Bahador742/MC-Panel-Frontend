@@ -3,90 +3,192 @@ input {
   outline: none;
 }
 body {
-  background: linear-gradient(
-    to bottom right,
-    oklch(20.8% 0.042 265.755),
-    oklch(13% 0.028 261.692)
-  );
   user-select: none;
-  background-repeat: no-repeat;
-  background-size: cover;
-  font-family: Arial, Helvetica, sans-serif;
-  min-height: 100vh;
+  font-family:
+    monospace,
+    JetBrains Mono;
+  background-color: black;
 }
+
 button {
   cursor: pointer;
 }
 
-::-webkit-scrollbar {
-  display: none;
-}
+@keyframes loading {
+  0% {
+    transform: translateX(-120%);
+  }
 
-.paper {
-  @apply flex-1
-   w-[98%]
-   [@media(min-width:1400px)]:w-[80%]
-   [@media(min-width:1700px)]:w-7xl
-    mx-auto rounded-lg shadow-lg border border-gray-900;
+  100% {
+    transform: translateX(420%);
+  }
 }
-
-.basicBtn {
-  @apply bg-gray-900/95 hover:bg-gray-800/95 text-gray-300 hover:text-gray-200 transition-all;
-}
-.basicBtn:active {
-  transform: scale(0.95);
-}
-
-.InputContainer {
-  @apply flex items-center gap-0.5 px-3
-    bg-gray-900
-    
-    shadow
-    focus-within:outline ;
-}
-.Input {
-  @apply placeholder-slate-500 text-slate-300  font-semibold
-}
-.InputIcon {
-  @apply text-slate-500 text-lg group-focus-within:text-blue-400 transition-colors;
-}
-
-/* Dashboard */
-
-.DashboardH3 {
-  @apply text-gray-300 mb-4 font-semibold text-lg flex items-center gap-2;
-}
-
-.DashboardPgbar {
-  @apply h-2.5 bg-gray-700 rounded overflow-hidden;
-}
-.DashboardPgbar div {
-  @apply h-full transition-all duration-300 rounded;
-}
-
-.DashboardCtrlBtn {
-  @apply text-gray-200! p-3 rounded flex items-center gap-1;
-}
-
-.DashboardScriptCtrlBtn {
-  @apply py-1 px-4 bg-gray-900/95 hover:bg-gray-800/95 flex items-center gap-1;
-}
-
-/* File manager */
-
-.PaperSidePanelContainer {
-  @apply border rounded-xl rounded-tl-lg text-white border-gray-900/40 transition-all duration-400 flex  flex-col;
-}
-.PaperSidePanelHeader {
-  @apply mb-3  flex items-center justify-between;
-}
-
-.PaperSidePanelHeader h3 {
-  @apply text-gray-300 text-xl mx-2 font-semibold flex items-center gap-2;
-}
-
-/* modals */
 
 .modalOverlay {
   @apply fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-50;
+}
+
+/* form */
+
+@layer components {
+  /* =========================
+     FORM CONTAINERS
+     ========================= */
+
+  .mc-form {
+    @apply relative overflow-hidden rounded-md border border-zinc-800 bg-zinc-950/95 shadow-[0_24px_60px_rgba(0,0,0,.45)] backdrop-blur-xl;
+  }
+
+  .mc-form-body {
+    @apply p-8;
+  }
+
+  .mc-form-divider {
+    @apply absolute inset-x-0 top-0 h-px bg-white/10;
+  }
+
+  /* =========================
+     FORM HEADER
+     ========================= */
+
+  .mc-form-header {
+    @apply mb-8;
+  }
+
+  .mc-form-tag {
+    @apply text-xs font-semibold uppercase tracking-[0.32em] text-violet-300;
+  }
+
+  .mc-form-title {
+    @apply mt-2 text-3xl font-bold tracking-tight text-white;
+  }
+
+  .mc-form-description {
+    @apply mt-3 text-sm leading-6 text-zinc-500;
+  }
+
+  /* =========================
+     FORM LAYOUT
+     ========================= */
+
+  .mc-fields {
+    @apply space-y-5;
+  }
+
+  .mc-field {
+    @apply space-y-2;
+  }
+
+  .mc-field-top {
+    @apply flex items-center justify-between;
+  }
+
+  /* =========================
+     LABELS
+     ========================= */
+
+  .mc-label {
+    @apply block text-xs font-medium uppercase tracking-wider text-zinc-500;
+  }
+
+  .mc-label-error {
+    @apply text-red-400;
+  }
+
+  .mc-helper {
+    @apply text-xs text-zinc-600;
+  }
+
+  /* =========================
+     INPUTS
+     ========================= */
+
+  .mc-input-wrapper {
+    @apply relative;
+  }
+
+  .mc-input {
+    @apply w-full rounded-md border border-zinc-800 bg-zinc-900 py-3 text-sm text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-violet-400/40;
+  }
+
+  .mc-input-icon {
+    @apply pl-11;
+  }
+
+  .mc-input-action {
+    @apply pr-11;
+  }
+
+  .mc-icon-left {
+    @apply absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500;
+  }
+
+  .mc-icon-right {
+    @apply absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 transition hover:text-zinc-300;
+  }
+
+  .mc-password-strength {
+    @apply mt-3 h-1 overflow-hidden rounded-full bg-zinc-800;
+  }
+
+  .mc-password-strength-bar {
+    @apply h-full rounded-full bg-zinc-500 transition-all duration-200;
+  }
+
+  /* =========================
+     BUTTONS
+     ========================= */
+
+  .mc-button {
+    @apply rounded-md border border-zinc-700 bg-zinc-800 font-medium text-white shadow-[0_4px_0_rgb(39,39,42)] transition-all duration-75 hover:bg-zinc-700 active:translate-y-1 active:shadow-none disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .mc-button-sm {
+    @apply rounded-md border border-zinc-700 bg-zinc-800 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white shadow-[0_4px_0_rgb(39,39,42)] transition-all duration-75 hover:bg-zinc-700 active:translate-y-1 active:shadow-none disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .mc-text-button {
+    @apply text-xs text-zinc-500 transition hover:text-violet-300;
+  }
+
+  /* =========================
+     FOOTERS
+     ========================= */
+
+  .mc-form-footer {
+    @apply mt-8 flex items-center justify-between border-t border-zinc-800 pt-4;
+  }
+}
+@layer components {
+  /* =========================
+     MODALS / DRAWERS
+     ========================= */
+
+  .mc-modal-backdrop {
+    @apply fixed inset-0 z-50 bg-black/60 backdrop-blur-sm;
+  }
+
+  .mc-drawer {
+    @apply absolute right-0 top-0 flex h-full w-full flex-col border-l border-zinc-800 bg-zinc-950 md:w-[420px];
+  }
+
+  .mc-drawer-header {
+    @apply border-b border-zinc-800 px-8 py-7;
+  }
+
+  .mc-drawer-body {
+    @apply flex-1 overflow-y-auto p-8;
+  }
+
+  .mc-drawer-footer {
+    @apply border-t border-zinc-800 p-8;
+  }
+
+  .mc-note {
+    @apply mt-2 text-xs text-zinc-600;
+  }
+
+  .mc-cancel-button {
+    @apply mt-4 w-full text-sm text-zinc-500 transition hover:text-white;
+  }
 }

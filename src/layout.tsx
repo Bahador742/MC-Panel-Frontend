@@ -1,25 +1,59 @@
-import type { ReactNode } from "react";
-import Header from "./components/ui/header";
-import MobileNav from "./components/ui/mobie-nav";
-import Nav from "./components/ui/nav";
-import useNotif from "./store/notif";
+import { useLocation } from "react-router-dom";
 import Notif from "./components/ui/notif";
-import ModalsManager from "./lib/modalsManager";
+import type { ReactNode } from "react";
+import ModalsManager from "./lib/modals-manager";
+import Particles from "@tsparticles/react";
+import Sidebar from "./components/ui/layout/sidebar";
 
-function Layout({ children }: { children: ReactNode }) {
-  const { isOpen } = useNotif();
-  return (
-    <div className="flex justify-between">
-      <ModalsManager/>
-      {isOpen && <Notif />}
-      {window.innerWidth >= 700 && <Nav />}
-      <div className="h-screen flex-1 flex flex-col gap-1 py-2 [@media(min-width:1400px)]:pb-14! [@media(min-width:1400px)]:gap-5">
-        <Header />
+export default function Layout({ children }: { children: ReactNode }) {
+  const loc = useLocation();
+  if (loc.pathname === "/")
+    return (
+      <>
+        <Notif />
         {children}
-        {window.innerWidth <= 700 && <MobileNav />}
+      </>
+    );
+
+  return (
+    <main className="h-screen w-full bg-[#09090b]">
+      <Particles
+        className="absolute inset-0 pointer-events-none"
+        options={{
+          particles: {
+            number: {
+              value: 85,
+            },
+            color: {
+              value: ["#8b5cf6", "#f59e0b", "#ffffff"],
+            },
+            opacity: {
+              value: {
+                min: 0.05,
+                max: 0.25,
+              },
+            },
+            size: {
+              value: {
+                min: 1,
+                max: 3,
+              },
+            },
+            move: {
+              enable: true,
+              speed: 0.2,
+            },
+          },
+        }}
+      />
+
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top,rgba(124,58,237,.08),transparent_40%)]" />
+      <div className="flex w-full h-full">
+        <Sidebar />
+        <div className="w-full p-8 lg:p-10">{children}</div>
       </div>
-    </div>
+      <Notif />
+      <ModalsManager />
+    </main>
   );
 }
-
-export default Layout;
