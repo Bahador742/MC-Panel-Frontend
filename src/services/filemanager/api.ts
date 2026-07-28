@@ -25,11 +25,12 @@ export function createDir({ dirname, path }: createDirDTo) {
 }
 
 export function del(paths: string[]) {
-  console.log(paths);
   return api.post(`${prefix}/delete`, { paths });
 }
 
 export function rename({ newPath, path }: renameDTo) {
+  console.log(path)
+  console.log(newPath)
   return api.put(`${prefix}/rename`, { path, newPath });
 }
 
@@ -73,5 +74,5 @@ export function editFile({
   newContent: string;
   path: string;
 }) {
-  return api.put(`${prefix}/edit-file`,{path,newContent});
+  return api.put(`${prefix}/edit-file`, { path, newContent });
 }

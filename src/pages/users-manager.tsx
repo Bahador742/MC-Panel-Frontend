@@ -10,7 +10,7 @@ export default function UsersManager() {
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h1 className="mt-3 text-4xl font-bold tracking-tight text-white">
-            User Manager
+            Users Manager
           </h1>
 
           <p className="mt-3 max-w-2xl text-zinc-500">

@@ -1,13 +1,12 @@
-import { Loader2, Pencil, ShieldCheck, Trash2 } from "lucide-react";
+import { Pencil, Shield, ShieldCheck } from "lucide-react";
 import type { User } from "../../type & schema/types/user";
 import PermissionBadge from "./permission-badge";
 import { useDelUserMut } from "../../services/user/mutations";
-import { useState } from "react";
 import { useUserInfo } from "../../services/auth/queries";
 import useModals from "../../store/modals";
+import DeleteBtn from "../ui/delete-btn";
 
 export default function UserRow({ user }: { user: User }) {
-  const [isSure, setIsSure] = useState(false);
   const { mutate, isPending } = useDelUserMut();
   const { openModal } = useModals();
   const { data } = useUserInfo();
@@ -62,8 +61,9 @@ export default function UserRow({ user }: { user: User }) {
               Admin
             </div>
           ) : (
-            <div className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs text-zinc-400">
-              User
+            <div className="flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs text-zinc-400">
+              <Shield className="h-3.5 w-3.5" />
+              PB
             </div>
           )}
         </div>
@@ -99,41 +99,7 @@ export default function UserRow({ user }: { user: User }) {
           </button>
 
           {curUser.id !== user.id && (
-            <button
-              onClick={() => {
-                setIsSure(true);
-                if (isSure) mutate(user.id);
-              }}
-              disabled={isPending}
-              className="
-                flex
-                h-9
-                w-9
-                items-center
-                justify-center
-                rounded-md
-                border
-                border-zinc-700
-                bg-zinc-900
-                text-zinc-400
-                transition
-                hover:border-red-500/30
-                hover:bg-red-500/10
-                hover:text-red-400
-                disabled:opacity-60
-                disabled:cursor-not-allowed
-              "
-            >
-              {!isSure ? (
-                isPending ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <Trash2 className="h-4 w-4" />
-                )
-              ) : (
-                "?"
-              )}
-            </button>
+            <DeleteBtn isPending={isPending} onClick={() => mutate(user.id)} />
           )}
         </div>
       </td>

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 input {
   outline: none;
 }
@@ -13,6 +14,9 @@ body {
 button {
   cursor: pointer;
 }
+button:disabled{
+  cursor: not-allowed;
+}
 
 @keyframes loading {
   0% {
@@ -25,7 +29,10 @@ button {
 }
 
 .modalOverlay {
-  @apply fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-50;
+  @apply fixed inset-0 bg-black/40 backdrop-blur-sm z-50;
+}
+.primary-bg{
+  @apply bg-[#09090b]
 }
 
 /* form */

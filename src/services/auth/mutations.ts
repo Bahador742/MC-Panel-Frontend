@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { forgotPass, resetPass, signIn, signOut } from "./api";
+import { sendVerificationCode, resetPass, signIn, signOut } from "./api";
 import useNotif from "../../store/notif";
 import type { AxiosError } from "axios";
 import type { ApiResponse } from "../../axios";
@@ -14,7 +14,7 @@ export function useSignInMut() {
   return useMutation({
     mutationFn: signIn,
     onSuccess: (data) => {
-      openNotif(data.data.message, "suc");
+      openNotif(data.data?.message, "suc");
       checkPermission({
         permissions: data.data?.permissions,
         isAdmin: data.data?.isAdmin,
@@ -38,7 +38,7 @@ export function useSignOutMut() {
     mutationFn: signOut,
     onSuccess: (data) => {
       queryClient.removeQueries({ queryKey: ["me"] });
-      openNotif(data.data.message, "suc");
+      openNotif(data.data?.message, "suc");
       navigate("/", { replace: true });
     },
     onError: (err: AxiosError<ApiResponse<unknown>>) =>
@@ -49,14 +49,12 @@ export function useSignOutMut() {
   });
 }
 
-export function useForgotPassMut() {
+export function useVerificationCodeMut() {
   const { openNotif } = useNotif();
 
   return useMutation({
-    mutationFn: forgotPass,
-    onSuccess: (data) => {
-      openNotif(data?.data?.message, "suc");
-    },
+    mutationFn: sendVerificationCode,
+    onSuccess: (data) => openNotif(data.data?.message, "suc"),
     onError: (err: AxiosError<ApiResponse<unknown>>) => {
       openNotif(
         err.response?.data?.message ||

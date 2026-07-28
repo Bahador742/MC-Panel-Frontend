@@ -3,7 +3,7 @@ import "react-loading-skeleton/dist/skeleton.css";
 
 export default function UsersTableSkeleton() {
   return (
-    <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+    <div className="overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950">
       <div className="border-b border-zinc-800 bg-zinc-900 px-6 py-4">
         <Skeleton height={18} width={320} />
       </div>

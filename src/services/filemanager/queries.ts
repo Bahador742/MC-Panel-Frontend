@@ -3,7 +3,7 @@ import { getAll, getFileContent } from "./api";
 
 export const useFilemanagerInfo = (path: string) => {
   return useQuery({
-    queryKey: ["filemanager",path],
+    queryKey: ["filemanager", path],
     queryFn: () => getAll(path),
     staleTime: 1000 * 60 * 5,
   });

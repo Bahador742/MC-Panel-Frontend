@@ -3,7 +3,7 @@ import { Eye, EyeOff, Lock } from "lucide-react";
 import { useState } from "react";
 import useModals from "../../store/modals";
 import {
-  useForgotPassMut,
+  useVerificationCodeMut,
   useResetPassMut,
 } from "../../services/auth/mutations";
 import { useUserInfo } from "../../services/auth/queries";
@@ -19,7 +19,7 @@ function ChangePass() {
   const [showPassword, setShowPassword] = useState(false);
   const { data } = useUserInfo();
   const { closeModal } = useModals();
-  const { mutate, isPending } = useForgotPassMut();
+  const { mutate, isPending } = useVerificationCodeMut();
   const { mutate: resetMut, isPending: resetIsPending } = useResetPassMut();
   const user = data?.data;
 

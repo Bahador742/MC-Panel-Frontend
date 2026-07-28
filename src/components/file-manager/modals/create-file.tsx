@@ -40,14 +40,8 @@ export default function CreateFileModal() {
   const isPending = mode === "file" ? isFilePending : isDirPending;
 
   const onSubmit = (data: createFileDTo | createDirDTo) => {
-    if (mode === "file")
-      createFile(data as createFileDTo, {
-        onSuccess: closeModal,
-      });
-    else
-      createDir(data as createDirDTo, {
-        onSuccess: closeModal,
-      });
+    if (mode === "file") createFile(data as createFileDTo);
+    else createDir(data as createDirDTo);
   };
 
   return (

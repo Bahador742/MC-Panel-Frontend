@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     );
 
   return (
-    <main className="h-screen w-full bg-[#09090b]">
+    <main className="h-screen w-full primaryBg">
       <Particles
         className="absolute inset-0 pointer-events-none"
         options={{
@@ -41,7 +41,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             },
             move: {
               enable: true,
-              speed: 0.2,
+              speed: 0.8,
             },
           },
         }}

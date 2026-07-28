@@ -2,10 +2,12 @@ import { FileArchive, Folder, Loader2, Move, Trash2 } from "lucide-react";
 import {
   useCompressMut,
   useDelMut,
+  useRenameMut,
 } from "../../services/filemanager/mutations";
 import { useState } from "react";
 import type { Directory } from "../../type & schema/types/filemanager";
 import type { SetURLSearchParams } from "react-router-dom";
+import useFilemanager from "../../store/filemanager";
 
 export default function FolderNodeView({
   dir,
@@ -17,12 +19,27 @@ export default function FolderNodeView({
   setSearchParamw: SetURLSearchParams;
 }) {
   const { mutate, isPending } = useDelMut();
+  const { draggableValue, setDraggableValue } = useFilemanager();
+  const { mutate: rMutate } = useRenameMut();
   const { mutate: cMutate, isPending: cIsPending } = useCompressMut();
   const [isSure, setIsSure] = useState(false);
 
   return (
     <div className="group w-full">
       <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDraggableValue({
+            path: draggableValue?.path!,
+            newPath: path + "/" + dir.name + "/"+  draggableValue?.path,
+          });
+        }}
+        onDrop={() =>
+          rMutate({
+            path: draggableValue?.path!,
+            newPath: draggableValue?.newPath!,
+          })
+        }
         className="
             flex
             items-center

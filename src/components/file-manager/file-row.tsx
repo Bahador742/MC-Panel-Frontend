@@ -15,13 +15,15 @@ import {
   useRenameMut,
 } from "../../services/filemanager/mutations";
 import { useNavigate } from "react-router-dom";
+import useFilemanager from "../../store/filemanager";
 
 export default function FileRow({ file, path }: { file: File; path: string }) {
   const { mutate, isPending } = useDelMut();
   const { mutate: rMutate } = useRenameMut();
   const { mutate: dMutate, isPending: dIsPending } = useDownloadMut();
   const { mutate: deMutate, isPending: deIsPending } = useDecompressMut();
-  const navigate = useNavigate()
+  const { setDraggableValue } = useFilemanager();
+  const navigate = useNavigate();
   const [isSure, setIsSure] = useState(false);
   const [isRenaming, setIsRenaming] = useState(false);
   const [draftName, setDraftName] = useState(file.name);
@@ -60,8 +62,7 @@ export default function FileRow({ file, path }: { file: File; path: string }) {
   return (
     <div
       className="
-        grid
-        grid-cols-[minmax(0,1.4fr)_0.7fr_0.7fr_auto]
+        flex justify-between
         items-center
         gap-4
         border-b
@@ -97,6 +98,10 @@ export default function FileRow({ file, path }: { file: File; path: string }) {
             <button
               type="button"
               onDoubleClick={startRename}
+              draggable
+              onDragStart={() =>
+                setDraggableValue({ path: filePath + file.name, newPath: "" })
+              }
               className="block max-w-full text-left"
             >
               <p className="truncate font-medium text-white">{file.name}</p>
@@ -120,7 +125,7 @@ export default function FileRow({ file, path }: { file: File; path: string }) {
 
         <button
           type="button"
-          onClick={()=>navigate(`/editor?path=${path + "/" + file.name}`)}
+          onClick={() => navigate(`/editor?path=${path + "/" + file.name}`)}
           className="flex h-9 w-9 items-center justify-center rounded-md border border-zinc-700 bg-zinc-900 text-zinc-400 transition hover:border-violet-500/30 hover:bg-violet-500/10 hover:text-violet-300"
         >
           <Pencil className="h-4 w-4" />
@@ -139,10 +144,10 @@ export default function FileRow({ file, path }: { file: File; path: string }) {
         <button
           onClick={() => {
             setIsSure(true);
-            console.log(filePath)
+            console.log(filePath);
             if (isSure)
               mutate([
-                (filePath.at(1) === "/" ? filePath+"/" :filePath) +
+                (filePath.at(1) === "/" ? filePath + "/" : filePath) +
                   file.name,
               ]);
           }}

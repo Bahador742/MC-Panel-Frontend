@@ -9,7 +9,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Eye, EyeOff, KeyRound, Lock, Mail } from "lucide-react";
 import { SkewLoader } from "react-spinners";
 import {
-  useForgotPassMut,
+  useVerificationCodeMut,
   useResetPassMut,
 } from "../../services/auth/mutations";
 
@@ -19,7 +19,7 @@ function ForgotPass({
   setView: React.Dispatch<React.SetStateAction<string>>;
 }) {
   const [showPassword, setShowPassword] = useState(false);
-  const { mutate,isPending } = useForgotPassMut();
+  const { mutate,isPending } = useVerificationCodeMut();
   const { mutate: ResetMutate } = useResetPassMut();
   const {
     register,
@@ -195,7 +195,7 @@ function ForgotPass({
             Back to sign in
           </button>
 
-          <span className="text-zinc-700">v2.4.1</span>
+          <span className="text-zinc-700">v2.0.0</span>
         </div>
       </div>
     </motion.form>

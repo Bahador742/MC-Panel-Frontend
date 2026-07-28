@@ -86,6 +86,7 @@ export function useRenameMut() {
   return useMutation({
     mutationFn: rename,
     onSuccess: (data) => {
+      
       queryClient.invalidateQueries({
         queryKey: ["filemanager"],
         refetchType: "all",

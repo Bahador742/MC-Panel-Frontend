@@ -4,6 +4,7 @@ import { addUser, delUser, editUser } from "./api";
 import type { AxiosError } from "axios";
 import type { ApiResponse } from "../../axios";
 import type { User } from "../../type & schema/types/user";
+import useModals from "../../store/modals";
 
 export function useAddUserMut() {
   const { openNotif } = useNotif();
@@ -11,12 +12,12 @@ export function useAddUserMut() {
 
   return useMutation({
     mutationFn: addUser,
-    onSuccess: (res) => {
+    onSuccess: (data) => {
       queryClient.invalidateQueries({
         queryKey: ["users"],
         refetchType: "all",
       });
-      openNotif(res.data?.message, "suc");
+      openNotif(data.data?.message, "suc");
     },
     onError: (err: AxiosError<ApiResponse<unknown>>) => {
       openNotif(
@@ -29,19 +30,20 @@ export function useAddUserMut() {
 
 export function useEditUserMut() {
   const { openNotif } = useNotif();
+  const {closeModal} = useModals()
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: editUser,
-    onSuccess: (res, vars) => {
+    onSuccess: (data, vars) => {
       queryClient.invalidateQueries({
         queryKey: ["users"],
         refetchType: "all",
       });
       if (vars?.id)
         queryClient.invalidateQueries({ queryKey: ["me"], refetchType: "all" });
-
-      openNotif(res.data?.message, "suc");
+      closeModal()
+      openNotif(data.data?.message, "suc");
     },
     onError: (err: AxiosError<ApiResponse<unknown>>) => {
       openNotif(

@@ -45,7 +45,7 @@ function SignIn({
         stiffness: 150,
         damping: 18,
       }}
-      className="mc-form"
+      className="mc-form" 
     >
       <div className="mc-form-divider" />
 

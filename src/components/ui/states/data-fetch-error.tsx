@@ -2,9 +2,11 @@ import { TriangleAlert, RefreshCcw } from "lucide-react";
 
 type Props = {
   retry: () => void;
+  h2: string;
+  p: string;
 };
 
-export default function UsersError({ retry }: Props) {
+export default function DataFetchError({ retry, h2, p }: Props) {
   return (
     <div className="flex flex-1 items-center justify-center">
       <div className="max-w-md rounded-xl border border-red-500/20 bg-zinc-950 p-8 text-center">
@@ -13,11 +15,11 @@ export default function UsersError({ retry }: Props) {
         </div>
 
         <h2 className="mt-5 text-xl font-semibold text-white">
-          Couldn't load users
+          {h2}
         </h2>
 
         <p className="mt-2 text-sm text-zinc-500">
-          Something went wrong while fetching the users list.
+          {p}
         </p>
 
         <button

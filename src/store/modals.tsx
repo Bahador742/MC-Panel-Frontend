@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-type availableModals =
+export type AvailableModals =
   | "addUser"
   | "change-pass"
   | "user-modal"
@@ -9,9 +9,9 @@ type availableModals =
   | "";
 
 interface Modal {
-  curModal: availableModals;
+  curModal: AvailableModals;
   temp?: any;
-  openModal: (modal: availableModals, temp?: any) => void;
+  openModal: (modal: AvailableModals, temp?: any) => void;
   closeModal: () => void;
 }
 

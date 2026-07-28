@@ -15,7 +15,7 @@ export function signOut() {
   return api.get(`${prefix}/sign-out`);
 }
 
-export function forgotPass(email: string) {
+export function sendVerificationCode(email: string) {
   return api.post(`${prefix}/forgot-pass`, { email });
 }
 
