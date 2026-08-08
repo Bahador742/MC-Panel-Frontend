@@ -2,7 +2,6 @@ import api from "../../axios";
 import type {
   createDirDTo,
   createFileDTo,
-  renameDTo,
   wgetDTo,
 } from "../../type & schema/schema/filemanager";
 
@@ -28,10 +27,8 @@ export function del(paths: string[]) {
   return api.post(`${prefix}/delete`, { paths });
 }
 
-export function rename({ newPath, path }: renameDTo) {
-  console.log(path)
-  console.log(newPath)
-  return api.put(`${prefix}/rename`, { path, newPath });
+export function rename(paths: any[]) {
+  return api.put(`${prefix}/rename`, { paths });
 }
 
 export function upload(

@@ -13,6 +13,8 @@ import { Permission } from "../../../type & schema/types/user";
 import useModals from "../../../store/modals";
 import { useUserInfo } from "../../../services/auth/queries";
 import { useSignOutMut } from "../../../services/auth/mutations";
+import { useMinecraftStore } from "../../../store/minecraft";
+import { useMonitoringStore } from "../../../store/monitoring";
 
 const NAV_ITEMS = [
   {
@@ -22,7 +24,12 @@ const NAV_ITEMS = [
     Icon: LayoutDashboard,
   },
   { to: "/console", label: "Console", p: Permission.CONSOLE, Icon: Terminal },
-  { to: "/file-manager", label: "Files", p: Permission.FILEMANAGER, Icon: FolderOpen },
+  {
+    to: "/file-manager",
+    label: "Files",
+    p: Permission.FILEMANAGER,
+    Icon: FolderOpen,
+  },
   {
     to: "/users-manager",
     label: "Users",
@@ -33,7 +40,9 @@ const NAV_ITEMS = [
 
 export default function Sidebar() {
   const { openModal } = useModals();
+  const { stats } = useMinecraftStore();
   const [isSure, setIsSure] = useState(false);
+  const { cpu, ram } = useMonitoringStore();
   const { data } = useUserInfo();
   const { mutate, isPending } = useSignOutMut();
   const loc = useLocation();
@@ -53,7 +62,7 @@ export default function Sidebar() {
 
         <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300">
           <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          Server Online
+          {stats.status}
         </div>
       </div>
 
@@ -121,17 +130,17 @@ export default function Sidebar() {
         <div className="mb-5 space-y-2 text-xs">
           <div className="flex justify-between text-zinc-500">
             <span>CPU</span>
-            <span>12%</span>
+            <span>{cpu}%</span>
           </div>
 
           <div className="flex justify-between text-zinc-500">
             <span>RAM</span>
-            <span>3.2 GB</span>
+            <span>{ram?.active}</span>
           </div>
 
           <div className="flex justify-between text-zinc-500">
-            <span>TPS</span>
-            <span className="text-emerald-400">20.0</span>
+            <span>SWAP</span>
+            <span className="text-orange-400">{ram?.swapUsed}</span>
           </div>
         </div>
 

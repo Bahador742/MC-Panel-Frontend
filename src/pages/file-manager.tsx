@@ -2,14 +2,16 @@ import { useMemo, useState } from "react";
 import { useFilemanagerInfo } from "../services/filemanager/queries";
 import FolderNodeView from "../components/file-manager/folder";
 import FileRow from "../components/file-manager/file-row";
-import type { Directory } from "../type & schema/types/filemanager";
+import type { Directory, File } from "../type & schema/types/filemanager";
 import { useSearchParams } from "react-router-dom";
 import Path from "../components/file-manager/path";
-import Toolbar from "../components/file-manager/toolbar/toobar";
+import Toolbar from "../components/file-manager/toolbar/toolbar";
 
 export default function FileManager() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchTerm, setSearchTerm] = useState("");
+  const [itemsToSelect, setItemsToSelect] = useState<string[]>([]);
+  const [isSelecting, setIsSelecting] = useState(false);
 
   const path = searchParams.get("path") ?? ".";
   const { data } = useFilemanagerInfo(path);
@@ -21,6 +23,18 @@ export default function FileManager() {
       f.name.toLowerCase().includes(searchTerm.toLowerCase()),
     );
   }, [data?.data, searchTerm, path]);
+
+  const filesPaths = useMemo(
+    () =>
+      files.map((file) => {
+        if (path === ".") {
+          return file.name;
+        } else {
+          return path + "/" + file.name;
+        }
+      }),
+    [path],
+  );
 
   const directories: Directory[] = useMemo(() => {
     return data?.data.filter((i: Directory) => i.type === "directory");
@@ -56,10 +70,25 @@ export default function FileManager() {
         </aside>
 
         <section className="flex min-h-0 flex-col overflow-hidden">
-          <Toolbar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+          <Toolbar
+            itemsToSelect={itemsToSelect}
+            isSelecting={isSelecting}
+            setIsSelecting={setIsSelecting}
+            setItemsToSelect={setItemsToSelect}
+            searchTerm={searchTerm}
+            filesPaths={filesPaths}
+            setSearchTerm={setSearchTerm}
+          />
           <div className="min-h-0 flex-1 overflow-y-auto">
             {files?.map((file) => (
-              <FileRow key={file.name} path={path} file={file} />
+              <FileRow
+                key={file.name}
+                path={path}
+                file={file}
+                isSelecting={isSelecting}
+                setItemsToSelect={setItemsToSelect}
+                itemsToSelect={itemsToSelect}
+              />
             ))}
           </div>
         </section>

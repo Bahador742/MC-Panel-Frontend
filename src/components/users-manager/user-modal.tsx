@@ -55,7 +55,7 @@ export default function UserModal() {
   };
 
   const onSubmit = (data: UserForm) => {
-    console.log(data);
+    
     if (isItCurrUser) {
       const { password, ...dataWithoutPassword } = data;
       editMutate({ ...dataWithoutPassword, id: temp.id } as any);

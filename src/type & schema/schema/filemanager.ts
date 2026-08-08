@@ -16,8 +16,12 @@ export const deleteSchema = z.object({
 });
 
 export const renameSchema = z.object({
-  path: z.string("Path is required"),
-  newPath: z.string("New path is required"),
+  paths: z.array(
+    z.object({
+      path: z.string("Path is required"),
+      newPath: z.string("New path is required"),
+    }),
+  ),
 });
 
 export const editFileSchema = z.object({

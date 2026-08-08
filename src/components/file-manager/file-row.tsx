@@ -1,5 +1,6 @@
 import {
   ArchiveRestore,
+  Check,
   Download,
   FileText,
   Move,
@@ -17,12 +18,24 @@ import {
 import { useNavigate } from "react-router-dom";
 import useFilemanager from "../../store/filemanager";
 
-export default function FileRow({ file, path }: { file: File; path: string }) {
+export default function FileRow({
+  file,
+  path,
+  isSelecting,
+  setItemsToSelect,
+  itemsToSelect,
+}: {
+  file: File;
+  path: string;
+  isSelecting: boolean;
+  itemsToSelect: string[];
+  setItemsToSelect: React.Dispatch<React.SetStateAction<string[]>>;
+}) {
   const { mutate, isPending } = useDelMut();
   const { mutate: rMutate } = useRenameMut();
   const { mutate: dMutate, isPending: dIsPending } = useDownloadMut();
   const { mutate: deMutate, isPending: deIsPending } = useDecompressMut();
-  const { setDraggableValue } = useFilemanager();
+  const { setDraggableValue, setCutPath } = useFilemanager();
   const navigate = useNavigate();
   const [isSure, setIsSure] = useState(false);
   const [isRenaming, setIsRenaming] = useState(false);
@@ -53,12 +66,25 @@ export default function FileRow({ file, path }: { file: File; path: string }) {
       return;
     }
 
-    rMutate({
-      path: filePath + file.name,
-      newPath: filePath + inputRef.current?.value,
-    });
+    rMutate([
+      {
+        path: filePath + file.name,
+        newPath: filePath + inputRef.current?.value,
+      },
+    ]);
   };
 
+  const item = path === "." ? filePath + file.name : filePath + "/" + file.name;
+
+  const isSelected = itemsToSelect.includes(item);
+
+  const handleSelect = () => {
+    if (isSelected) {
+      setItemsToSelect((prev) => prev.filter((i) => i !== item));
+    } else {
+      setItemsToSelect((prev) => [...prev, item]);
+    }
+  };
   return (
     <div
       className="
@@ -137,14 +163,22 @@ export default function FileRow({ file, path }: { file: File; path: string }) {
         >
           <ArchiveRestore className="h-4 w-4" />
         </button>
-        <button className="flex h-9 w-9 items-center justify-center rounded-md border border-zinc-700 bg-zinc-900 text-zinc-400 transition hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-400">
+        <button
+          onClick={() =>
+            setCutPath({
+              name: file.name,
+              path: path + "/" + file.name,
+            })
+          }
+          className="flex h-9 w-9 items-center justify-center rounded-md border border-zinc-700 bg-zinc-900 text-zinc-400 transition hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-400"
+        >
           <Move className="h-4 w-4" />
         </button>
 
         <button
           onClick={() => {
             setIsSure(true);
-            console.log(filePath);
+            
             if (isSure)
               mutate([
                 (filePath.at(1) === "/" ? filePath + "/" : filePath) +
@@ -156,6 +190,14 @@ export default function FileRow({ file, path }: { file: File; path: string }) {
         >
           {isSure ? "?" : <Trash2 className="h-4 w-4" />}
         </button>
+        {isSelecting && (
+          <button
+            onClick={handleSelect}
+            className="flex h-9 w-9 items-center justify-center rounded-md border border-zinc-700 bg-zinc-900 text-zinc-400 transition hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-400"
+          >
+            {isSelected && <Check />}
+          </button>
+        )}
       </div>
     </div>
   );

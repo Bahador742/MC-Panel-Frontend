@@ -1,4 +1,11 @@
-import { FileArchive, Folder, Loader2, Move, Trash2 } from "lucide-react";
+import {
+  FileArchive,
+  Folder,
+  Loader2,
+  Move,
+  Scissors,
+  Trash2,
+} from "lucide-react";
 import {
   useCompressMut,
   useDelMut,
@@ -19,10 +26,13 @@ export default function FolderNodeView({
   setSearchParamw: SetURLSearchParams;
 }) {
   const { mutate, isPending } = useDelMut();
-  const { draggableValue, setDraggableValue } = useFilemanager();
+  const { draggableValue, cutPath, setDraggableValue, setCutPath } =
+    useFilemanager();
   const { mutate: rMutate } = useRenameMut();
   const { mutate: cMutate, isPending: cIsPending } = useCompressMut();
   const [isSure, setIsSure] = useState(false);
+
+  const isCutDisabled = cutPath !== null;
 
   return (
     <div className="group w-full">
@@ -31,14 +41,16 @@ export default function FolderNodeView({
           e.preventDefault();
           setDraggableValue({
             path: draggableValue?.path!,
-            newPath: path + "/" + dir.name + "/"+  draggableValue?.path,
+            newPath: path + "/" + dir.name + "/" + draggableValue?.path,
           });
         }}
         onDrop={() =>
-          rMutate({
-            path: draggableValue?.path!,
-            newPath: draggableValue?.newPath!,
-          })
+          rMutate([
+            {
+              path: draggableValue?.path!,
+              newPath: draggableValue?.newPath!,
+            },
+          ])
         }
         className="
             flex
@@ -58,14 +70,31 @@ export default function FolderNodeView({
           type="button"
           onClick={() => setSearchParamw({ path: path + "/" + dir.name })}
           className="flex min-w-0 items-center gap-3"
+          draggable
+          onDragStart={() =>
+            setDraggableValue({ path: path + "/" + dir.name, newPath: "" })
+          }
         >
           <Folder className="h-4 w-4 shrink-0 text-zinc-500" />
           <span className="truncate font-medium">{dir.name}</span>
         </button>
 
         <div className="flex items-center gap-2 opacity-0 transition group-hover:opacity-100">
-          <button className="rounded-md border border-zinc-700 bg-zinc-900 p-1.5 text-zinc-400 transition hover:border-zinc-600 hover:text-white">
-            <Move className="h-3.5 w-3.5" />
+          <button
+            disabled={isCutDisabled}
+            onClick={() =>
+              setCutPath({
+                path: path + "/" + dir.name,
+                name: dir.name,
+              })
+            }
+            className="rounded-md border border-zinc-700 bg-zinc-900 p-1.5 text-zinc-400 transition hover:border-zinc-600 hover:text-white"
+          >
+            {isCutDisabled ? (
+              <Scissors className="h-3.5 w-3.5" />
+            ) : (
+              <Move className="h-3.5 w-3.5" />
+            )}
           </button>
           <button
             disabled={cIsPending}

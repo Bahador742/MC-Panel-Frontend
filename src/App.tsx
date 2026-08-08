@@ -8,8 +8,13 @@ import Layout from "./layout";
 import Login from "./pages/auth";
 import AuthGuard from "./lib/auth-guard";
 import Editor from "./pages/editor";
+import { useMinecraftSocket } from "./hooks/useMinecraft";
+import { useMonitoringSocket } from "./hooks/useMonitoring";
+
 
 function App() {
+  useMinecraftSocket()
+  useMonitoringSocket()
   return (
     <Layout>
       <Routes>
