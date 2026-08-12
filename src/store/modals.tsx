@@ -2,7 +2,7 @@ import { create } from "zustand";
 
 export type AvailableModals =
   | "addUser"
-  | "change-pass"
+  | "account"
   | "user-modal"
   | "create-file"
   | "wget"

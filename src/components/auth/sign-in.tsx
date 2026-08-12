@@ -13,13 +13,13 @@ function SignIn({
   setView: React.Dispatch<React.SetStateAction<string>>;
 }) {
   const [showPassword, setShowPassword] = useState(false);
-  const { mutate } = useSignInMut();
+  const { mutate, isPending } = useSignInMut();
 
   const {
     register,
     handleSubmit,
     control,
-    formState: { errors, isSubmitting, touchedFields },
+    formState: { errors, touchedFields },
   } = useForm<SignInDto>({
     resolver: zodResolver(signInSchema),
   });
@@ -45,7 +45,7 @@ function SignIn({
         stiffness: 150,
         damping: 18,
       }}
-      className="mc-form" 
+      className="mc-form"
     >
       <div className="mc-form-divider" />
 
@@ -106,7 +106,6 @@ function SignIn({
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 className="mc-icon-right"
-                aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
               </button>
@@ -132,10 +131,10 @@ function SignIn({
 
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isPending}
             className="mc-button py-3 w-full mt-2"
           >
-            {isSubmitting ? <SkewLoader color="white" size={18} /> : "CONNECT"}
+            {isPending ? <SkewLoader color="white" size={18} /> : "CONNECT"}
           </button>
         </div>
       </div>

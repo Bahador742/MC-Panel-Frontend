@@ -10,7 +10,7 @@ export const addUserSchema = z.object({
 });
 
 export const editUserSchema = addUserSchema.extend({
-  id: z.number().optional(),
+  itsMe: z.boolean().optional(),
   password: passwordSchema.optional(),
 });
 

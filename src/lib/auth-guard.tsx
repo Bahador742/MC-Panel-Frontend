@@ -1,7 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useUserInfo } from "../services/auth/queries";
 import { Permission } from "../type & schema/types/user";
-
 import MainLoading from "../components/ui/main-loading";
 
 const AuthGuard = () => {

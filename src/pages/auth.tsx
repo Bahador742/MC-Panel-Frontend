@@ -8,19 +8,19 @@ export default function Auth() {
   const [view, setView] = useState("signin");
 
   return (
-    <main className="relative flex min-h-screen w-full items-center justify-center overflow-hidden">
+    <main className="relative flex  min-h-screen w-full items-center justify-center overflow-hidden">
       <div className="absolute inset-0">
         <Particles
           className="absolute inset-0"
           options={{
             background: {
               color: {
-                value: "#09090b",
+                value: "#030303",
               },
             },
             particles: {
               number: {
-                value: 70,
+                value: 80,
               },
               color: {
                 value: ["#8b5cf6", "#f59e0b", "#ffffff"],
@@ -45,8 +45,7 @@ export default function Auth() {
           }}
         />
 
-        <div className="absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-700/20 blur-[180px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle,transparent_35%,rgba(0,0,0,.82)_100%)]" />
+        <div className="absolute left-1/2 top-1/2 h-[500px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-700/20 blur-[180px]" />
       </div>
 
       <div className="relative w-full max-w-md px-5">
@@ -60,7 +59,9 @@ export default function Auth() {
       </div>
 
       <div className="absolute bottom-8 left-1/2 z-20 -translate-x-1/2 text-center text-xs text-zinc-500">
-        <a href="https://qbitcraft.ir" target="_blank">Server Manager For qbitcraft.ir</a>
+        <a href="https://qbitcraft.ir" target="_blank">
+          Server Manager For qbitcraft.ir
+        </a>
         <p className="mt-1 tracking-[0.3em] uppercase">version 2.0.0</p>
       </div>
     </main>

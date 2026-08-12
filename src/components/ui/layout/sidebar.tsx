@@ -15,6 +15,7 @@ import { useUserInfo } from "../../../services/auth/queries";
 import { useSignOutMut } from "../../../services/auth/mutations";
 import { useMinecraftStore } from "../../../store/minecraft";
 import { useMonitoringStore } from "../../../store/monitoring";
+import { ServerStatus } from "../../../type & schema/types/minecraft";
 
 const NAV_ITEMS = [
   {
@@ -49,27 +50,52 @@ export default function Sidebar() {
   const pathname = loc.pathname;
   const user = data?.data;
 
+  const serverStatusPill = () => {
+    switch (stats.status) {
+      case ServerStatus.OFFLINE:
+        return {
+          pill: "border-rose-500/20 bg-rose-500/10 text-rose-300",
+          circle: "bg-rose-400",
+        };
+      case ServerStatus.CRASHED:
+        return {
+          pill: "border-orange-500/20 bg-orange-500/10 text-orange-300",
+          circle: "bg-emerald-400",
+        };
+      case ServerStatus.ONLINE:
+        return {
+          pill: "border-emerald-500/20 bg-emerald-500/10 text-emerald-300",
+          circle: "bg-emerald-400",
+        };
+      default:
+        return {
+          pill: "border-gray-500/20 bg-gray-500/10 text-gray-300",
+          circle: "bg-gray-400",
+        };
+    }
+  };
+
   return (
-    <aside className="hidden md:flex h-full w-72 shrink-0 flex-col border-r border-zinc-800 bg-zinc-950">
-      <div className="border-b border-zinc-800 px-7 py-7">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-violet-300">
-          MC PANEL
-        </p>
+    <aside className="hidden md:flex h-full w-72 shrink-0 flex-col border-r border-zinc-900 cardBg">
+      <div className="border-b border-zinc-900 px-7 py-5">
+        <p className="mc-form-tag">MC PANEL</p>
+        <h1 className="mc-form-title">QBitCraft</h1>
+        <p className="mc-form-description">Minecraft Server Network</p>
 
-        <h1 className="mt-2 text-2xl font-bold text-white">QBitCraft</h1>
-
-        <p className="mt-1 text-sm text-zinc-500">Minecraft Server Network</p>
-
-        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+        <div
+          className={`mt-3 inline-flex items-center gap-2 rounded border px-3 py-1.5 text-xs font-medium ${serverStatusPill()?.pill}`}
+        >
+          <span
+            className={`h-2 w-2 rounded-full animate-pulse ${serverStatusPill()?.circle}`}
+          />
           {stats.status}
         </div>
       </div>
 
-      <div className="border-b border-zinc-800 p-6">
+      <div className="border-b border-zinc-900 p-6">
         <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-zinc-700 bg-gradient-to-br from-violet-500/20 to-zinc-900 text-xl font-bold text-white">
-            {user?.username[0] ?? "-"}
+          <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-zinc-800 bg-violet-500/10 text-xl font-bold text-white">
+            {user?.username.slice(0, 2) ?? "-"}
           </div>
 
           <div className="min-w-0">
@@ -84,7 +110,7 @@ export default function Sidebar() {
         </div>
 
         <button
-          onClick={() => openModal("change-pass")}
+          onClick={() => openModal("account")}
           className="
           mt-5
           flex
@@ -102,7 +128,7 @@ export default function Sidebar() {
           hover:text-white
         "
         >
-          <span>Change Password</span>
+          <span>Account</span>
 
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -116,7 +142,7 @@ export default function Sidebar() {
                 <Link
                   to={i.to}
                   key={i.label}
-                  className={`relative  flex h-11 w-full items-center gap-3 rounded-lg ${pathname === i.to && "bg-zinc-900 before:absolute before:left-0 before:h-6 before:w-1 before:rounded-r-full before:bg-violet-400"} pl-5 pr-4 text-left text-white hover:bg-zinc-800/15`}
+                  className={`relative flex h-11 w-full items-center gap-3 rounded-lg ${pathname === i.to && "bg-zinc-900 before:absolute before:left-0 before:h-6 before:w-1 before:rounded-r-full before:bg-violet-400"} pl-5 pr-4 text-left text-white hover:bg-zinc-800/15`}
                 >
                   <i.Icon className="h-5 w-5" />
                   {i.label}
@@ -127,20 +153,24 @@ export default function Sidebar() {
       </nav>
 
       <div className="border-t border-zinc-800 p-5">
-        <div className="mb-5 space-y-2 text-xs">
-          <div className="flex justify-between text-zinc-500">
+        <div className="mb-5 space-y-2 text-xs text-zinc-500">
+          <div className="flex justify-between ">
             <span>CPU</span>
-            <span>{cpu}%</span>
+            <span className="text-[#60a5fa]">{cpu}%</span>
           </div>
 
-          <div className="flex justify-between text-zinc-500">
+          <div className="flex justify-between ">
             <span>RAM</span>
-            <span>{ram?.active}</span>
+            <span className="text-[#a78bfa]">{ram?.active}</span>
           </div>
 
           <div className="flex justify-between text-zinc-500">
             <span>SWAP</span>
-            <span className="text-orange-400">{ram?.swapUsed}</span>
+            <span
+              className={`${Number(ram?.swapUsed.split(" ")[0]) > 0 && "text-[#f59e0b]"}`}
+            >
+              {ram?.swapUsed}
+            </span>
           </div>
         </div>
 

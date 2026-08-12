@@ -7,7 +7,7 @@ export const signInSchema = z.object({
 });
 
 export const resetPassSchema = z.object({
-  email: emailSchema,
+  email: emailSchema.optional(),
   newPass: passwordSchema,
   code: z
     .string("Verification code is required!")

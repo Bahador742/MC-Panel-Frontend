@@ -30,19 +30,21 @@ export function useAddUserMut() {
 
 export function useEditUserMut() {
   const { openNotif } = useNotif();
-  const {closeModal} = useModals()
+  const { closeModal } = useModals();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: editUser,
     onSuccess: (data, vars) => {
-      queryClient.invalidateQueries({
-        queryKey: ["users"],
-        refetchType: "all",
-      });
-      if (vars?.id)
+      if (vars?.itsMe)
         queryClient.invalidateQueries({ queryKey: ["me"], refetchType: "all" });
-      closeModal()
+      else {
+        queryClient.invalidateQueries({
+          queryKey: ["users"],
+          refetchType: "all",
+        });
+        closeModal();
+      }
       openNotif(data.data?.message, "suc");
     },
     onError: (err: AxiosError<ApiResponse<unknown>>) => {

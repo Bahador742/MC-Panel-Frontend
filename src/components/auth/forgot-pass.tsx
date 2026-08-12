@@ -19,13 +19,15 @@ function ForgotPass({
   setView: React.Dispatch<React.SetStateAction<string>>;
 }) {
   const [showPassword, setShowPassword] = useState(false);
-  const { mutate,isPending } = useVerificationCodeMut();
-  const { mutate: ResetMutate } = useResetPassMut();
+
+  const { mutate, isPending } = useVerificationCodeMut();
+  const { mutate: resetMutate, isPending: resetIsPending } = useResetPassMut();
+
   const {
     register,
     handleSubmit,
     control,
-    formState: { errors, isSubmitting, touchedFields },
+    formState: { errors, touchedFields },
   } = useForm<ResetPassDto>({
     resolver: zodResolver(resetPassSchema),
     defaultValues: {
@@ -44,11 +46,7 @@ function ForgotPass({
     defaultValue: "",
   });
 
-  const backToSignIn = () => {
-    setView("signin");
-  };
-
-  const onSubmit = (data: ResetPassDto) => ResetMutate(data);
+  const onSubmit = (data: ResetPassDto) => resetMutate(data);
 
   const emailError = errors.email && touchedFields.email;
   const codeError = errors.code && touchedFields.code;
@@ -165,7 +163,6 @@ function ForgotPass({
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 className="mc-icon-right"
-                aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
               </button>
@@ -174,10 +171,10 @@ function ForgotPass({
 
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={resetIsPending}
             className="mc-button py-3 w-full mt-2"
           >
-            {isSubmitting ? (
+            {resetIsPending ? (
               <SkewLoader color="white" size={18} />
             ) : (
               "RESET PASSWORD"
@@ -188,8 +185,10 @@ function ForgotPass({
         <div className="mt-8 flex items-center justify-between border-t border-zinc-800 pt-4 text-xs">
           <button
             type="button"
-            onClick={backToSignIn}
-            className="flex items-center gap-2 text-zinc-500 transition hover:text-zinc-300"
+            onClick={() => {
+              setView("signin");
+            }}
+            className="flex items-center gap-2 mc-text-button"
           >
             <ArrowLeft size={13} />
             Back to sign in

@@ -4,7 +4,7 @@ import useNotif from "../../store/notif";
 import type { AxiosError } from "axios";
 import type { ApiResponse } from "../../axios";
 import { useNavigate } from "react-router-dom";
-import useModals from "../../store/modals";
+
 import { checkPermission } from "./helper-funcs";
 
 export function useSignInMut() {
@@ -67,7 +67,6 @@ export function useVerificationCodeMut() {
 
 export function useResetPassMut() {
   const { openNotif } = useNotif();
-  const { closeModal } = useModals();
 
   const navigate = useNavigate();
 
@@ -75,7 +74,6 @@ export function useResetPassMut() {
     mutationFn: resetPass,
     onSuccess: (data, variables) => {
       openNotif(data.data.message, "suc");
-      closeModal();
 
       if (variables?.signIn)
         checkPermission({

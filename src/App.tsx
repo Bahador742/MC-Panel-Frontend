@@ -11,10 +11,10 @@ import Editor from "./pages/editor";
 import { useMinecraftSocket } from "./hooks/useMinecraft";
 import { useMonitoringSocket } from "./hooks/useMonitoring";
 
-
 function App() {
-  useMinecraftSocket()
-  useMonitoringSocket()
+  useMinecraftSocket();
+  useMonitoringSocket();
+  
   return (
     <Layout>
       <Routes>

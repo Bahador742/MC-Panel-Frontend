@@ -14,7 +14,7 @@ body {
 button {
   cursor: pointer;
 }
-button:disabled{
+button:disabled {
   cursor: not-allowed;
 }
 
@@ -31,19 +31,23 @@ button:disabled{
 .modalOverlay {
   @apply fixed inset-0 bg-black/40 backdrop-blur-sm z-50;
 }
-.primary-bg{
-  @apply bg-[#09090b]
+.primary-bg {
+  @apply bg-[#030303];
 }
 
-/* form */
+.cardBg {
+  @apply bg-[#050505]/90;
+}
 
+
+/* bg-[#050505]/90 */
 @layer components {
   /* =========================
      FORM CONTAINERS
      ========================= */
 
   .mc-form {
-    @apply relative overflow-hidden rounded-md border border-zinc-800 bg-zinc-950/95 shadow-[0_24px_60px_rgba(0,0,0,.45)] backdrop-blur-xl;
+    @apply relative overflow-hidden rounded-xl border border-zinc-900 bg-zinc-950/95 shadow-[0_24px_60px_rgba(0,0,0,.45)] backdrop-blur-xl;
   }
 
   .mc-form-body {
@@ -148,6 +152,10 @@ button:disabled{
 
   .mc-button {
     @apply rounded-md border border-zinc-700 bg-zinc-800 font-medium text-white shadow-[0_4px_0_rgb(39,39,42)] transition-all duration-75 hover:bg-zinc-700 active:translate-y-1 active:shadow-none disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .mc-button-purple {
+    @apply rounded-md border border-violet-500/20 bg-violet-500/10 font-medium text-violet-300 shadow-[0_4px_0_rgb(49,46,129)]  transition-all duration-75 hover:bg-violet-500/20 active:translate-y-1 active:shadow-none disabled:opacity-60 disabled:cursor-not-allowed;
   }
 
   .mc-button-sm {
