@@ -24,7 +24,7 @@ export default function DataFetchError({ retry, h2, p }: Props) {
 
         <button
           onClick={retry}
-          className="mc-button mx-auto mt-6 flex items-center gap-2 px-4 py-2"
+          className="mc-button rounded mx-auto mt-6 flex items-center gap-2 px-4 py-2"
         >
           <RefreshCcw className="h-4 w-4" />
           Try Again

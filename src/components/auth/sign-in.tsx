@@ -132,9 +132,9 @@ function SignIn({
           <button
             type="submit"
             disabled={isPending}
-            className="mc-button py-3 w-full mt-2"
+            className="mc-button rounded py-2.5 w-full mt-2"
           >
-            {isPending ? <SkewLoader color="white" size={18} /> : "CONNECT"}
+            {isPending ? <SkewLoader color="white" size={17} /> : "CONNECT"}
           </button>
         </div>
       </div>

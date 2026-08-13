@@ -6,7 +6,7 @@ export const addUserSchema = z.object({
   email: emailSchema,
   password: passwordSchema,
   permissions: z.array(z.string()).optional(),
-  isAdmin: z.boolean().optional().default(false),
+  isAdmin: z.boolean().default(false),
 });
 
 export const editUserSchema = addUserSchema.extend({

@@ -7,7 +7,7 @@ function PermissionBadge({ permission }: { permission: string }) {
         w-7
         items-center
         justify-center
-        rounded-md
+        rounded
         border
         border-zinc-700
         bg-zinc-900

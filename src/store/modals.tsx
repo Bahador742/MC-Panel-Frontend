@@ -1,9 +1,9 @@
 import { create } from "zustand";
 
 export type AvailableModals =
-  | "addUser"
   | "account"
-  | "user-modal"
+  | "add-user"
+  | "edit-user"
   | "create-file"
   | "wget"
   | "";

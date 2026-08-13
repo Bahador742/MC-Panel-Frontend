@@ -8,7 +8,7 @@ export default function UsersTableSkeleton() {
         <Skeleton height={18} width={320} />
       </div>
 
-      {Array.from({ length: 6 }).map((_, i) => (
+      {Array.from({ length: 8 }).map((_, i) => (
         <div
           key={i}
           className="flex items-center justify-between border-b border-zinc-800 px-6 py-5 last:border-b-0"

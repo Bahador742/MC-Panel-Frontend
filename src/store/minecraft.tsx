@@ -1,7 +1,8 @@
 import { create } from "zustand";
+import { ServerStatus } from "../type & schema/types/minecraft";
 
 type Stats = {
-  status: string;
+  status: ServerStatus;
   playersOnline: any;
 };
 
@@ -17,7 +18,7 @@ interface MinecraftState {
 
 export const useMinecraftStore = create<MinecraftState>((set) => ({
   stats: {
-    status: "Offline",
+    status: ServerStatus.OFFLINE,
     playersOnline: 0
   },
   players: 0,

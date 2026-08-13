@@ -24,7 +24,7 @@ function DeleteBtn({
                 justify-center
                 rounded-md
                 border
-                border-zinc-700
+                border-zinc-800
                 bg-zinc-900
                 text-zinc-400
                 transition

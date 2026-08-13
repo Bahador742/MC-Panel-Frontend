@@ -172,10 +172,10 @@ function ForgotPass({
           <button
             type="submit"
             disabled={resetIsPending}
-            className="mc-button py-3 w-full mt-2"
+            className="mc-button rounded py-2.5 w-full mt-2"
           >
             {resetIsPending ? (
-              <SkewLoader color="white" size={18} />
+              <SkewLoader color="white" size={17} />
             ) : (
               "RESET PASSWORD"
             )}
