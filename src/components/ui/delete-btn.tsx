@@ -18,8 +18,8 @@ function DeleteBtn({
       disabled={isPending}
       className="
                 flex
-                h-9
-                w-9
+                h-8
+                w-8
                 items-center
                 justify-center
                 rounded-md

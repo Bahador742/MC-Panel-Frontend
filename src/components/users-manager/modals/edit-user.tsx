@@ -32,8 +32,16 @@ export default function EditUser() {
 
   const { mutate, isPending } = useEditUserMut();
 
-  // @ts-ignore
-  const onSubmit = (data: EditUserDTo) => mutate({ ...data, id: temp.id });
+  const onSubmit = (data: EditUserDTo) => {
+    if (data.password === temp.password) {
+      const { password, ...dataWithoutPassword } = data;
+      // @ts-ignore
+      mutate({ ...dataWithoutPassword, id: temp.id });
+    } else {
+      // @ts-ignore
+      mutate({ ...data, id: temp.id });
+    }
+  };
 
   return (
     <div

@@ -25,17 +25,17 @@ function BackAndForward({ path }: { path: string }) {
   };
 
   return (
-    <div className="flex min-w-0 items-center gap-3">
+    <div className="flex min-w-0 items-center gap-2">
       <button
         onClick={handleBack}
-        className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-400 transition hover:bg-zinc-800 hover:text-white"
+        className="flex p-2 items-center justify-center rounded mc-button"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
 
       <button
         onClick={handleForward}
-        className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-400 transition hover:bg-zinc-800 hover:text-white"
+        className="flex p-2 items-center justify-center rounded mc-button"
       >
         <ChevronRight className="h-4 w-4" />
       </button>

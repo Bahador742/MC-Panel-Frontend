@@ -15,7 +15,8 @@ function Email() {
     const validation = emailSchema.safeParse(email);
     if (validation.error) setError(validation.error.issues[0].message);
     else {
-      mutate({ ...data?.data, email,itsMe: true });
+      const { password, ...dataWithoutPassword } = data?.data;
+      mutate({ ...dataWithoutPassword, email, itsMe: true });
       setError("");
     }
   };

@@ -4,6 +4,7 @@ import type {
   createFileDTo,
   wgetDTo,
 } from "../../type & schema/schema/filemanager";
+import { API_URL } from "../../utils/api-url";
 
 const prefix = "/filemanager";
 
@@ -48,10 +49,7 @@ export function upload(
 }
 
 export async function download(path: string) {
-  if (path.startsWith("."))
-    window.location.href = `http://localhost:5834/api${prefix}/download?path=${path.slice(2)}`;
-  else
-    window.location.href = `http://localhost:5834/api${prefix}/download?path=${path.slice(1)}`;
+  window.location.href = `${API_URL + prefix}/download?path=${path}`;
 }
 
 export function wget({ path, url, filename }: wgetDTo) {

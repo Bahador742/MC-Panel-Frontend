@@ -28,7 +28,7 @@ export default function UsersManager() {
   return (
     <div className="flex h-full w-full flex-col">
       <div className="overflow-hidden h-full rounded-lg border border-zinc-900 bg-zinc-950/50">
-        <div className="max-h-[520px] overflow-y-auto">
+        <div className="max-h-130 overflow-y-auto">
           <table className="w-full border-collapse">
             <thead className="sticky top-0 z-10 border-b border-zinc-900 cardBg">
               <tr className="text-left text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">

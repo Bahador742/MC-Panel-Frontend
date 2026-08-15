@@ -15,7 +15,8 @@ function Username() {
     const validation = usernameSchema.safeParse(username);
     if (validation.error) setError(validation.error.issues[0].message);
     else {
-      mutate({ ...data?.data, username, itsMe: true });
+      const {password,...dataWithoutPassword} = data?.data
+      mutate({ ...dataWithoutPassword, username, itsMe: true });
       setError("");
     }
   };

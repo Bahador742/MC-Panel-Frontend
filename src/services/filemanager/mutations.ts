@@ -73,7 +73,7 @@ export function useDelMut() {
     },
     onError: (err: AxiosError<ApiResponse<unknown>>) =>
       openNotif(
-        err.response?.data?.message || "Failed to create file. try again later",
+        err.response?.data?.message || "Operation failed. try again later",
         "err",
       ),
   });
@@ -86,7 +86,6 @@ export function useRenameMut() {
   return useMutation({
     mutationFn: rename,
     onSuccess: (data) => {
-      
       queryClient.invalidateQueries({
         queryKey: ["filemanager"],
         refetchType: "all",
@@ -95,11 +94,12 @@ export function useRenameMut() {
     },
     onError: (err: AxiosError<ApiResponse<unknown>>) =>
       openNotif(
-        err.response?.data?.message || "Failed to rename. try again later",
+        err.response?.data?.message || "Operation failed. try again later",
         "err",
       ),
   });
 }
+
 export function useUploadMut(onProgress?: (percent: number) => void) {
   const { openNotif } = useNotif();
   const queryClient = useQueryClient();
@@ -134,6 +134,7 @@ export function useDownloadMut() {
       ),
   });
 }
+
 export function useWgetMut() {
   const { openNotif } = useNotif();
   const queryClient = useQueryClient();
@@ -154,6 +155,7 @@ export function useWgetMut() {
       ),
   });
 }
+
 export function useCompressMut() {
   const { openNotif } = useNotif();
   const queryClient = useQueryClient();
@@ -174,6 +176,7 @@ export function useCompressMut() {
       ),
   });
 }
+
 export function useDecompressMut() {
   const { openNotif } = useNotif();
   const queryClient = useQueryClient();
@@ -203,7 +206,7 @@ export function useEditFileMut() {
     onSuccess: (data) => openNotif(data.data.message, "suc"),
     onError: (err: AxiosError<ApiResponse<unknown>>) =>
       openNotif(
-        err.response?.data?.message || "Failed to decompress. try again later",
+        err.response?.data?.message || "Failed to edit the file. try again later",
         "err",
       ),
   });

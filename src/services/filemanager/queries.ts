@@ -5,7 +5,6 @@ export const useFilemanagerInfo = (path: string) => {
   return useQuery({
     queryKey: ["filemanager", path],
     queryFn: () => getAll(path),
-    staleTime: 1000 * 60 * 5,
   });
 };
 

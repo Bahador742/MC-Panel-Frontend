@@ -104,7 +104,7 @@ function ForgotPass({
                 type="button"
                 disabled={isPending}
                 onClick={() => mutate(email)}
-                className="mc-button-sm"
+                className="mc-button-sm rounded"
               >
                 SEND
               </button>

@@ -1,66 +1,79 @@
-import {
-  FileArchive,
-  Folder,
-  Loader2,
-  Move,
-  Scissors,
-  Trash2,
-} from "lucide-react";
+import { Check, FileArchive, FolderClosed, Move } from "lucide-react";
 import {
   useCompressMut,
   useDelMut,
   useRenameMut,
 } from "../../services/filemanager/mutations";
-import { useState } from "react";
 import type { Directory } from "../../type & schema/types/filemanager";
 import type { SetURLSearchParams } from "react-router-dom";
 import useFilemanager from "../../store/filemanager";
+import DeleteBtn from "../ui/delete-btn";
 
 export default function FolderNodeView({
   dir,
   path,
-  setSearchParamw,
+  setSearchParams,
+  itemsToSelect,
+  setItemsToSelect,
+  isSelecting,
 }: {
   dir: Directory;
   path: string;
-  setSearchParamw: SetURLSearchParams;
+  setSearchParams: SetURLSearchParams;
+  isSelecting: boolean;
+  itemsToSelect: string[];
+  setItemsToSelect: React.Dispatch<React.SetStateAction<string[]>>;
 }) {
-  const { mutate, isPending } = useDelMut();
   const { draggableValue, cutPath, setDraggableValue, setCutPath } =
     useFilemanager();
-  const { mutate: rMutate } = useRenameMut();
-  const { mutate: cMutate, isPending: cIsPending } = useCompressMut();
-  const [isSure, setIsSure] = useState(false);
 
+  const { mutate, isPending } = useDelMut();
+  const { mutate: renameMutate } = useRenameMut();
+  const { mutate: compressMutate, isPending: compressIsPending } =
+    useCompressMut();
+  const folderPath = `${path}/${dir.name}`;
   const isCutDisabled = cutPath !== null;
+
+  const isSelected = itemsToSelect.includes(folderPath);
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setDraggableValue({
+      path: draggableValue?.path!,
+      newPath: folderPath + "/" + draggableValue?.path,
+    });
+  };
+
+  const handleSelect = () => {
+    setItemsToSelect((prev) =>
+      isSelected
+        ? prev.filter((item) => item !== folderPath)
+        : [...prev, folderPath],
+    );
+  };
 
   return (
     <div className="group w-full">
       <div
-        onDragOver={(e) => {
-          e.preventDefault();
-          setDraggableValue({
-            path: draggableValue?.path!,
-            newPath: path + "/" + dir.name + "/" + draggableValue?.path,
-          });
+        onDragOver={handleDragOver}
+        onDrop={() => {
+          
+          if (draggableValue?.path! !== draggableValue?.newPath!.split("/.")[0])
+            renameMutate([
+              {
+                path: draggableValue?.path!,
+                newPath: draggableValue?.newPath!,
+              },
+            ]);
         }}
-        onDrop={() =>
-          rMutate([
-            {
-              path: draggableValue?.path!,
-              newPath: draggableValue?.newPath!,
-            },
-          ])
-        }
         className="
             flex
             items-center
             justify-between
             gap-3
-            rounded-lg
+            rounded
             px-3
             py-2.5
-            text-sm
             text-zinc-300
             transition
             hover:bg-zinc-900/70
@@ -68,58 +81,60 @@ export default function FolderNodeView({
       >
         <button
           type="button"
-          onClick={() => setSearchParamw({ path: path + "/" + dir.name })}
+          onClick={() => setSearchParams({ path: folderPath })}
           className="flex min-w-0 items-center gap-3"
           draggable
           onDragStart={() =>
-            setDraggableValue({ path: path + "/" + dir.name, newPath: "" })
+            setDraggableValue({ path: folderPath, newPath: "" })
           }
         >
-          <Folder className="h-4 w-4 shrink-0 text-zinc-500" />
+          <FolderClosed className="h-4 w-4 shrink-0 text-zinc-500" />
           <span className="truncate font-medium">{dir.name}</span>
         </button>
 
-        <div className="flex items-center gap-2 opacity-0 transition group-hover:opacity-100">
+        <div className="flex items-center gap-2 transition ">
           <button
             disabled={isCutDisabled}
             onClick={() =>
               setCutPath({
-                path: path + "/" + dir.name,
+                path: folderPath,
                 name: dir.name,
               })
             }
-            className="rounded-md border border-zinc-700 bg-zinc-900 p-1.5 text-zinc-400 transition hover:border-zinc-600 hover:text-white"
+            className="actionBtn
+                hover:border-purple-500/30!
+                hover:bg-purple-500/10!
+                hover:text-purple-400!
+                "
           >
-            {isCutDisabled ? (
-              <Scissors className="h-3.5 w-3.5" />
-            ) : (
-              <Move className="h-3.5 w-3.5" />
-            )}
+            <Move className="h-4 w-4" />
           </button>
           <button
-            disabled={cIsPending}
-            onClick={() => cMutate(path + "/" + dir.name)}
-            className="rounded-md border border-zinc-700 bg-zinc-900 p-1.5 text-zinc-400 transition hover:border-zinc-600 hover:text-white"
+            disabled={compressIsPending}
+            onClick={() => compressMutate(folderPath)}
+            className="
+                actionBtn
+                hover:border-orange-500/30!
+                hover:bg-orange-500/10!
+                hover:text-orange-400!
+              "
           >
-            <FileArchive className="h-3.5 w-3.5" />
+            <FileArchive className="h-4 w-4" />
           </button>
-          <button
-            onClick={() => {
-              setIsSure(true);
-              if (isSure) mutate([path + "/" + dir.name]);
-            }}
-            className="rounded-md border border-zinc-700 bg-zinc-900 p-1.5 text-zinc-400 transition hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-400"
-          >
-            {!isSure ? (
-              isPending ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Trash2 className="h-4 w-4" />
-              )
-            ) : (
-              "?"
-            )}
-          </button>
+
+          <DeleteBtn
+            isPending={isPending}
+            onClick={() => mutate([folderPath])}
+          />
+          {isSelecting && (
+            <button
+              type="button"
+              onClick={handleSelect}
+              className="actionBtn hover:border-emerald-500/30! hover:bg-emerald-500/10! hover:text-emerald-400!"
+            >
+              {isSelected && <Check className="h-4 w-4" />}
+            </button>
+          )}
         </div>
       </div>
     </div>

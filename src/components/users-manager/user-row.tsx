@@ -77,8 +77,8 @@ export default function UserRow({ user }: { user: User }) {
               onClick={() => openModal("edit-user", user)}
               className="
               flex
-              h-9
-              w-9
+              h-8
+              w-8
               items-center
               justify-center
               rounded-md

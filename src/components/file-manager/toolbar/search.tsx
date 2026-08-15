@@ -15,7 +15,7 @@ function FilesSearch({
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         placeholder="Search for files in the current directory..."
-        className="w-full rounded-md border border-zinc-800 bg-zinc-900 py-2.5 pl-11 pr-4 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-violet-500/40"
+        className="w-full rounded border border-zinc-800 bg-zinc-900 py-2.25 pl-11 pr-4 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-violet-500/40"
       />
     </div>
   );
