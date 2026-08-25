@@ -4,43 +4,62 @@ import StatCard from "../components/dashboard/stat-card";
 import StartScriptCard from "../components/dashboard/start-script";
 import ServerInfo from "../components/dashboard/server-info";
 import ServerActions from "../components/dashboard/server-actions";
-import LiveLogs from "../components/dashboard/logs";
+import ConsoleLogs from "../components/console/logs";
+import { useMinecraftStore } from "../store/minecraft";
 
 export default function Dashboard() {
-  
-  return (
-    <div className="flex h-full min-h-0 gap-6 p-6">
-      <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto">
+  const stats = useMinecraftStore(
+    (state) => state.stats,
+  );
 
+  const processMetrics = useMinecraftStore(
+    (state) => state.processMetrics,
+  );
+
+  const playersOnline =
+    stats.playersOnline.length;
+
+  const ramValue =
+    processMetrics?.ram ?? "0 GB";
+
+  const cpuValue =
+    processMetrics?.cpu != null
+      ? `${processMetrics.cpu.toFixed(1)}% CPU`
+      : "Minecraft offline";
+
+  return (
+    <div className="flex h-full min-h-0 gap-4">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
         <RingStats />
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
           <StatCard
             title="Minecraft Process RAM"
-            value="3.2 GB"
-            subtitle="53% of allocated memory"
+            value={ramValue}
+            subtitle={cpuValue}
             icon={Server}
             iconColor="text-violet-300"
           />
 
           <StatCard
             title="Players Online"
-            value={12}
-            subtitle="Active on the server right now"
+            value={playersOnline}
+            subtitle={
+              playersOnline === 1
+                ? "Active player"
+                : "Active players"
+            }
             icon={Users}
           />
         </div>
 
-        <StartScriptCard />
-
         <ServerInfo />
-
+        <StartScriptCard />
         <ServerActions />
-
       </div>
 
-      <div className="hidden min-h-0 w-[420px] xl:flex">
-        <LiveLogs />
+      <div className="flex h-full w-xl">
+        <ConsoleLogs />
       </div>
     </div>
   );

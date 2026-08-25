@@ -3,7 +3,6 @@ import { Loader2, Save, Terminal } from "lucide-react";
 import { useStartScript } from "../../services/minecraft/queries";
 import { useChangeStartScriptMut } from "../../services/minecraft/mutations";
 
-
 export default function StartScriptCard() {
   const { data, isPending } = useStartScript();
   const changeStartScriptMut = useChangeStartScriptMut();
@@ -19,7 +18,7 @@ export default function StartScriptCard() {
   const hasChanges = value.trim() !== script.trim();
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-5 backdrop-blur-xl">
+    <div className="rounded border border-zinc-900 cardBg p-5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Terminal className="h-4 w-4 text-violet-300" />
@@ -36,7 +35,7 @@ export default function StartScriptCard() {
             changeStartScriptMut.isPending
           }
           onClick={() => changeStartScriptMut.mutate(value)}
-          className="mc-button flex items-center gap-2 px-3 py-2 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mc-button flex items-center gap-2 px-3 py-1 rounded-full"
         >
           {changeStartScriptMut.isPending ? (
             <Loader2 className="h-4 w-4 animate-spin" />

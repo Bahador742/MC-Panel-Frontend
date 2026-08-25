@@ -1,123 +1,126 @@
-import { useState } from "react";
-import { Plus, Trash2, Zap } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { useUserInfo } from "../../services/auth/queries";
-import { useQuickActions } from "../../services/minecraft/queries";
 import {
-  useAddQuickActionMut,
+  useQuickActions,
+} from "../../services/minecraft/queries";
+
+import {
+  useCommandMut,
+} from "../../services/minecraft/mutations";
+import {
   useDelQuickActionMut,
 } from "../../services/minecraft/mutations";
-import { minecraftSocket } from "../../socket/minecarft";
+import useModals from "../../store/modals";
+import { BarLoader } from "react-spinners";
 
 function ConsoleQuickActions() {
-  const { data: userData } = useUserInfo();
+  const { openModal } = useModals();
 
-  const userId = userData?.data?.id;
+  const { data: userData } =
+    useUserInfo();
 
-  const { data: qData, isLoading } = useQuickActions(userId);
+  const userId =
+    userData?.data?.id;
 
-  const addQuickAction = useAddQuickActionMut();
-  const delQuickAction = useDelQuickActionMut();
+  const {
+    data: qData,
+    isLoading,
+  } = useQuickActions(userId);
 
-  const [name, setName] = useState("");
-  const [command, setCommand] = useState("");
+  const delQuickAction =
+    useDelQuickActionMut();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!userId || !name.trim() || !command.trim()) return;
-
-    addQuickAction.mutate({
-      name: name.trim(),
-      command: command.trim(),
-      userId,
-    });
-
-    setName("");
-    setCommand("");
-  };
+  const commandMut =
+    useCommandMut();
 
   const handleDelete = (id: number) => {
     delQuickAction.mutate(id);
   };
 
-  const handleExecute = (command: string) => {
-    minecraftSocket.emit("command", {
-      command,
-    });
+  const handleExecute = (
+    command: string,
+  ) => {
+    if (commandMut.isPending) {
+      return;
+    }
+
+    commandMut.mutate(command);
   };
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4">
-      <div className="flex items-center gap-2">
-        <Zap className="h-4 w-4 text-violet-400" />
+    <div className="rounded-lg border border-zinc-900 cardBg">
+      <div className="flex items-center gap-3 px-3 py-2">
+        <div className="hidden shrink-0 items-center gap-2 sm:flex">
+          <span className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+            Quick Actions
+          </span>
+        </div>
 
-        <h3 className="text-sm font-medium text-zinc-200">Quick Actions</h3>
+        <div className="hidden h-5 w-px bg-zinc-800 sm:block" />
+
+        <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-zinc-800">
+          {isLoading ? (
+            <BarLoader color="white" />
+          ) : (
+            qData?.data.map(
+              (action: {
+                id: number;
+                name: string;
+                command: string;
+              }) => (
+                <div
+                  key={action.id}
+                  className="group flex shrink-0 items-center overflow-hidden rounded-md border border-zinc-900 bg-zinc-900/70 transition-all duration-200 hover:bg-zinc-900"
+                >
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleExecute(
+                        action.command,
+                      )
+                    }
+                    disabled={
+                      commandMut.isPending
+                    }
+                    className="px-3 py-1.5 text-sm text-zinc-400 transition-colors hover:bg-violet-500/10 hover:text-violet-200 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {action.name}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleDelete(
+                        action.id,
+                      )
+                    }
+                    disabled={
+                      delQuickAction.isPending
+                    }
+                    className="flex h-full items-center border-l border-zinc-800 px-2 text-zinc-700 transition-all hover:border-red-500/20 hover:bg-red-500/10 hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              ),
+            )
+          )}
+
+          <button
+            type="button"
+            onClick={() =>
+              openModal(
+                "add-quick-action",
+              )
+            }
+            className="mc-button-purple flex shrink-0 items-center justify-between gap-3 rounded-t px-3 py-1.5"
+          >
+            <Plus className="h-4 w-4" />
+
+            <span>Add</span>
+          </button>
+        </div>
       </div>
-
-      <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-        {isLoading ? (
-          <span className="text-sm text-zinc-600">Loading...</span>
-        ) : (
-          qData?.data?.map((action: any) => (
-            <div
-              key={action.id}
-              className="group flex shrink-0 items-center overflow-hidden rounded-full border border-zinc-700 bg-zinc-900"
-            >
-              <button
-                type="button"
-                onClick={() => handleExecute(action.command)}
-                className="px-3 py-1.5 text-sm text-zinc-300 transition hover:bg-violet-500/10 hover:text-white"
-              >
-                {action.name}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleDelete(action.id)}
-                disabled={delQuickAction.isPending}
-                className="border-l border-zinc-800 px-2 py-1.5 text-zinc-600 transition hover:bg-red-500/10 hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-50"
-                title="Delete quick action"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          ))
-        )}
-      </div>
-
-      <form
-        onSubmit={handleSubmit}
-        className="mt-4 grid w-full gap-2 xl:max-w-2xl xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)_auto]"
-      >
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Action name"
-          className="w-full rounded-md border border-zinc-800 bg-zinc-900 px-4 py-2.5 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-violet-500/40"
-        />
-
-        <input
-          value={command}
-          onChange={(e) => setCommand(e.target.value)}
-          placeholder="Command, e.g. @kill"
-          className="w-full rounded-md border border-zinc-800 bg-zinc-900 px-4 py-2.5 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-violet-500/40"
-        />
-
-        <button
-          type="submit"
-          disabled={
-            !userId ||
-            !name.trim() ||
-            !command.trim() ||
-            addQuickAction.isPending
-          }
-          className="mc-button flex items-center justify-center gap-2 px-4 py-2.5 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          <Plus className="h-4 w-4" />
-
-          {addQuickAction.isPending ? "Adding..." : "Add"}
-        </button>
-      </form>
     </div>
   );
 }

@@ -16,7 +16,7 @@ export default function StatCard({
   iconColor = "text-zinc-400",
 }: StatCardProps) {
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-5 backdrop-blur-xl">
+    <div className="rounded border border-zinc-900 cardBg p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">
@@ -32,7 +32,7 @@ export default function StatCard({
           </p>
         </div>
 
-        <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900">
+        <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900">
           <Icon className={`h-5 w-5 ${iconColor}`} />
         </div>
       </div>

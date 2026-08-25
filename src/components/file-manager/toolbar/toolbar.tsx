@@ -1,4 +1,4 @@
-import { Plus, SquareCheckBig, Terminal, Trash2 } from "lucide-react";
+import { Move, Plus, SquareCheckBig, Terminal, Trash2 } from "lucide-react";
 import BackAndForward from "./back-and-forward";
 import { useSearchParams } from "react-router-dom";
 import FilesSearch from "./search";
@@ -9,6 +9,7 @@ import {
   useDelMut,
   useRenameMut,
 } from "../../../services/filemanager/mutations";
+import { useState } from "react";
 
 function Toolbar({
   searchTerm,
@@ -29,6 +30,7 @@ function Toolbar({
   filesPaths: string[];
   dirsPaths: string[];
 }) {
+  const [isSure, setIsSure] = useState(false);
   const [searchParams] = useSearchParams();
   const { progress, cutPath, setCutPath } = useFilemanager();
   const { openModal } = useModals();
@@ -95,8 +97,10 @@ function Toolbar({
                   <button
                     disabled={isPending}
                     onClick={() => {
-                      setItemsToSelect([]);
-                      mutate(itemsToSelect);
+                      if (isSure) {
+                        setItemsToSelect([]);
+                        mutate(itemsToSelect);
+                      } else setIsSure(true);
                     }}
                     className="mc-button flex items-center gap-2 px-3 py-1.5 rounded"
                   >
@@ -111,7 +115,7 @@ function Toolbar({
                     }}
                     className="mc-button flex items-center gap-2 px-3 py-1.5 rounded"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Move className="h-4 w-4" />
                     Move
                   </button>
                   <button
@@ -137,7 +141,7 @@ function Toolbar({
                   </button>
 
                   <button
-                    onClick={() => openModal("create-file", path)}
+                    onClick={() => openModal("filemanager-add", path)}
                     className="mc-button flex items-center gap-2 px-3 py-1.5 rounded"
                   >
                     <Plus className="h-4 w-4" />

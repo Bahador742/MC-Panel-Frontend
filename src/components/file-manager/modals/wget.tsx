@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Download, X } from "lucide-react";
+import { Download} from "lucide-react";
 import useModals from "../../../store/modals";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -24,12 +24,16 @@ export default function WgetModal() {
 
   const onSubmit = (data: wgetDTo) => mutate(data);
 
+  const urlError = errors.url && touchedFields.url;
+  const filenameError = errors.filename && touchedFields.filename;
+  const pathError = errors.path && touchedFields.path;
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
+      className="modalOverlay"
       onMouseDown={closeModal}
     >
       <motion.form
@@ -43,38 +47,26 @@ export default function WgetModal() {
         }}
         onSubmit={handleSubmit(onSubmit)}
         onMouseDown={(e) => e.stopPropagation()}
-        className="absolute right-0 top-0 flex h-full w-full flex-col border-l border-zinc-800 bg-zinc-950 md:w-[480px]"
+        className="absolute right-0 top-0 flex h-full w-full flex-col border-l border-zinc-900 bg-zinc-950 md:w-[400px]"
       >
-        <div className="border-b border-zinc-800 px-8 py-7">
+        <div className="border-b border-zinc-900 px-8 py-7">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-violet-300">
-                FILE MANAGER
-              </p>
+              <p className="mc-form-tag">FILE MANAGER</p>
 
-              <h2 className="mt-2 text-3xl font-bold text-white">
-                Wget download
-              </h2>
+              <h2 className="mc-form-title">Wget download</h2>
 
-              <p className="mt-2 text-sm leading-6 text-zinc-500">
+              <p className="mc-form-description">
                 Download a file from a URL directly to a server path.
               </p>
             </div>
-
-            <button
-              type="button"
-              onClick={closeModal}
-              className="rounded-lg p-2 text-zinc-500 transition hover:bg-zinc-900 hover:text-white"
-            >
-              <X className="h-5 w-5" />
-            </button>
           </div>
         </div>
 
         <div className="flex-1 space-y-6 overflow-y-auto p-8">
           <div>
-            <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-zinc-500">
-              URL
+            <label className={`mb-2 mc-label ${urlError && "mc-label-error"}`}>
+              {urlError ? errors.url?.message : "URL"}
             </label>
 
             <input
@@ -84,8 +76,10 @@ export default function WgetModal() {
             />
           </div>
           <div>
-            <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-zinc-500">
-              Filename
+            <label
+              className={`mb-2 mc-label ${filenameError && "mc-label-error"}`}
+            >
+              {filenameError ? errors.filename?.message : "Filename"}
             </label>
 
             <input
@@ -96,8 +90,8 @@ export default function WgetModal() {
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-zinc-500">
-              Path
+            <label className={`mb-2 mc-label ${pathError && "mc-label-error"}`}>
+              {pathError ? errors.path?.message : "Path"}
             </label>
 
             <input
@@ -108,30 +102,32 @@ export default function WgetModal() {
           </div>
         </div>
 
-        <div className="border-t border-zinc-800 p-8">
+        <div className="border-t border-zinc-900 px-8 py-5">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={closeModal}
-              className="w-full rounded-md border border-zinc-700 bg-zinc-900 py-3 font-medium text-zinc-300 transition hover:bg-zinc-800 hover:text-white"
+              className="w-full rounded mc-button p-1.5"
             >
               Cancel
             </button>
 
             <button
               type="submit"
+              disabled={isPending}
               className="
-                mc-button
+                mc-button-purple
+                rounded
                 flex
                 w-full
                 items-center
                 justify-center
                 gap-2
-                py-3
+                p-1.5
               "
             >
               <Download className="h-4 w-4" />
-              Start Download
+              Start
             </button>
           </div>
         </div>

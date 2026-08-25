@@ -28,7 +28,7 @@ export default function ServerInfo() {
   }
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-5 backdrop-blur-xl">
+    <div className="rounded border border-zinc-900 cardBg p-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Globe className="h-4 w-4 text-violet-300" />
@@ -41,7 +41,7 @@ export default function ServerInfo() {
         {!editing && (
           <button
             onClick={() => setEditing(true)}
-            className="flex items-center gap-2 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800"
+            className="flex items-center gap-2 rounded-full mc-button py-1 px-3"
           >
             <Pencil className="h-4 w-4" />
             Edit

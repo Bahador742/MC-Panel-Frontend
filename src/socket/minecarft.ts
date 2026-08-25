@@ -5,5 +5,6 @@ export const minecraftSocket = io(
   {
     autoConnect: false,
     withCredentials: true,
+    reconnection: true
   },
 );

@@ -4,8 +4,10 @@ export type AvailableModals =
   | "account"
   | "add-user"
   | "edit-user"
-  | "create-file"
+  | "filemanager-add"
   | "wget"
+  | "add-quick-action"
+  | "exit-editor"
   | "";
 
 interface Modal {
